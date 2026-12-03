@@ -7,15 +7,16 @@ import CurrentWeather from './components/CurrentWeather';
 import HourlyForecast from './components/HourlyForecast';
 import WeeklyForecast from './components/WeeklyForecast';
 import { parse } from 'date-fns';
+import type { CurrentConditions, ForecastDay, ForecastHour, WeatherLocation } from './api'
 
 interface WeatherData {
-  current: any; 
-  hourly: [];
-  weekly: [];
-  location: string
+  current: CurrentConditions & { mintemp_c: number; maxtemp_c: number };
+  hourly: ForecastHour[];
+  weekly: ForecastDay[];
+  location: WeatherLocation;
 }
 
-const getGradientClass = (hour: any) => {
+const getGradientClass = (hour: number) => {
     if (hour >= 6 && hour < 12) {
       return 'bg-morning';
     } else if (hour >= 12 && hour < 18) {
@@ -58,7 +59,6 @@ function App() {
           weekly: data.forecast.forecastday.slice(1),
           location: data.location
         })
-        gradientClass = getGradientClass(hour)
         setError('')
       } catch (e) {
         setError(`Error: ${e}`);

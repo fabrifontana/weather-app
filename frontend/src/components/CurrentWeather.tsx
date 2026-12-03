@@ -1,26 +1,27 @@
 import { format, parse } from 'date-fns';
 import '../styles/CurrentWeather.css';
+import type { CurrentConditions, WeatherLocation } from '../api';
 
 interface CurrentWeatherProps {
-    data: {};
-    location: string;
+    data: CurrentConditions & { mintemp_c: number; maxtemp_c: number };
+    location: WeatherLocation;
 }
 
-const getWindDescription = (windKph) => {
+const getWindDescription = (windKph: number) => {
   if (windKph < 10) return 'Calm';
   if (windKph < 20) return 'A little breezy';
   if (windKph < 30) return 'Windy';
   return 'Very windy';
 };
 
-const getHumidityDescription = (humidity) => {
+const getHumidityDescription = (humidity: number) => {
   if (humidity < 30) return 'Dry';
   if (humidity < 60) return 'Comfortable';
   if (humidity < 80) return 'Humid';
   return 'Sticky';
 };
 
-const getUVDescription = (uv) => {
+const getUVDescription = (uv: number) => {
   if (uv < 3) return 'Low';
   if (uv < 6) return 'Moderate';
   if (uv < 8) return 'High';
@@ -28,7 +29,7 @@ const getUVDescription = (uv) => {
   return 'Extreme';
 };
 
-const getDayAndHHMM = (rawdate: Date) => {
+const getDayAndHHMM = (rawdate: string) => {
     const date = parse(rawdate, 'yyyy-MM-dd HH:mm', new Date());
     return format(date, 'EEEE HH:mm');
 }
