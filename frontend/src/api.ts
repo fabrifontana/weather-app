@@ -44,5 +44,11 @@ export interface WeatherApiResponse {
 
 export const getWeatherData = async (city: string): Promise<WeatherApiResponse> => {
     const response = await fetch(`/api/weather?${new URLSearchParams({ city })}`);
-    return response.json() as Promise<WeatherApiResponse>;
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+        throw new Error(data?.error ?? `Request failed (${response.status})`);
+    }
+
+    return data as WeatherApiResponse;
 }

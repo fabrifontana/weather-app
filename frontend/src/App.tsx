@@ -61,7 +61,7 @@ function App() {
         })
         setError('')
       } catch (e) {
-        setError(`Error: ${e}`);
+        setError(e instanceof Error ? e.message : `Error: ${e}`);
       } finally {
         setLoading(false);
       }

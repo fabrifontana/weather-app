@@ -16,16 +16,26 @@ app.listen(PORT, () => {
 
 app.get('/api/weather', async (req, res) => {
     const {city} = req.query;
-    const apiKey = process.env.API_KEY;
+    const apiKey = process.env.API_KEY?.trim();
+
+    if (!apiKey) {
+        console.error('API_KEY environment variable is not set');
+        return res.status(500).json({ error: 'Server is missing the weather API key' });
+    }
+
+    if (!city) {
+        return res.status(400).json({ error: 'Please enter a city' });
+    }
 
     try {
-        const response = await fetch(
-            `http://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${city}&days=3`
-        );
+        const params = new URLSearchParams({ key: apiKey, q: city, days: '3' });
+        const response = await fetch(`https://api.weatherapi.com/v1/forecast.json?${params}`);
 
         if (!response.ok) {
-            console.error('Error fetching weather data:', response.statusText);
-            return res.status(response.status).json({ error: 'Failed to fetch weather data' });
+            const body = await response.json().catch(() => null);
+            const message = body?.error?.message ?? response.statusText;
+            console.error('Error fetching weather data:', response.status, message);
+            return res.status(response.status).json({ error: message || 'Failed to fetch weather data' });
         }
 
         const data = await response.json();
