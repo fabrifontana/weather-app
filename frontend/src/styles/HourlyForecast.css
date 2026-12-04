@@ -1,7 +1,7 @@
 .hourly-container {
   display: flex;
-  overflow-x: scroll;
-  max-width: 800px;
+  overflow-x: auto;
+  width: 100%;
   gap: 1rem;
   padding: 1rem;
   border-radius: 16px;

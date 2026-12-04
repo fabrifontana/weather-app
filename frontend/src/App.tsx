@@ -77,7 +77,7 @@ function App() {
         {loading && <p>Loading...</p>}
         {error && <p>{error}</p>}
         {weatherData && (
-          <div>
+          <div className='weather-content'>
             <CurrentWeather data={weatherData.current} location={weatherData.location} />
             <HourlyForecast data={weatherData.hourly} />
             <WeeklyForecast data={weatherData.weekly} />
